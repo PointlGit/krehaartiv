@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Krehaartiv Studio – Hair & Beauty</title>
+  <meta name="description" content="Krehaartiv Studio – appointments, services, and contact information." />
+  <link rel="icon" href="assets/image.png" type="image/png">
+
+  <!-- Optional: modern font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* LIGHT THEME */
+      --bg: #fbfaf8;
+      /* warm off-white */
+      --panel: rgba(255, 255, 255, .88);
+      /* cards */
+      --panel-2: rgba(255, 255, 255, .95);
+      --text: rgba(20, 20, 26, .92);
+      --muted: rgba(20, 20, 26, .70);
+      --muted-2: rgba(20, 20, 26, .55);
+      --border: rgba(20, 20, 26, .12);
+
+      --accent: #e7b777;
+      /* warm gold/peach */
+      --accent-2: #b79bff;
+      /* soft violet */
+
+      --shadow: 0 18px 60px rgba(20, 20, 26, .10);
+      --radius: 18px;
+      --radius-sm: 14px;
+      --max: 1100px;
+      --border: rgba(17, 24, 39, .18);
+      /* darker than before */
+      --border-strong: rgba(17, 24, 39, .26);/
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 600px at 20% 5%, rgba(183, 155, 255, .22), transparent 60%),
+        radial-gradient(900px 600px at 85% 15%, rgba(231, 183, 119, .22), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(20, 20, 26, .05), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      opacity: .92;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Top notice bar */
+    .notice {
+      background: linear-gradient(90deg, rgba(231, 183, 119, .22), rgba(183, 155, 255, .18));
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .notice .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .notice strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .notice .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .70);
+      white-space: nowrap;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(251, 250, 248, .75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo:after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .75), transparent 45%);
+      transform: rotate(18deg);
+      opacity: .7;
+    }
+
+    .brand .name {
+      font-weight: 700;
+      letter-spacing: .2px;
+      font-size: 15px;
+    }
+
+    .brand .tag {
+      font-size: 12px;
+      color: var(--muted-2);
+      margin-top: 2px;
+    }
+
+    .links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .links a {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 10px 10px;
+      border-radius: 12px;
+    }
+
+    .links a:hover {
+      color: var(--text);
+      background: rgba(20, 20, 26, .04);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 210px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .75);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .92);
+      border-color: rgba(20, 20, 26, .18);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(231, 183, 119, .95), rgba(183, 155, 255, .70));
+      border-color: rgba(20, 20, 26, .10);
+      color: rgba(20, 20, 26, .92);
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.02);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+    }
+
+    /* Mobile nav */
+    .burger {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .links {
+        display: none;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: rgba(251, 250, 248, .88);
+    }
+
+    .mobile-drawer .container {
+      padding: 10px 0 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mobile-drawer a {
+      padding: 12px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      border: 1px solid rgba(20, 20, 26, .08);
+      background: rgba(255, 255, 255, .78);
+    }
+
+    .mobile-drawer a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, .92);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 32px;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-left {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left:before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background:
+        radial-gradient(600px 300px at 20% 0%, rgba(231, 183, 119, .22), transparent 60%),
+        radial-gradient(600px 300px at 90% 10%, rgba(183, 155, 255, .18), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-left>* {
+      position: relative;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 26, .10);
+      background: rgba(255, 255, 255, .75);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -.6px;
+      line-height: 1.1;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 18px;
+      max-width: 58ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 16px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 620px) {
+      .meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta .box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .55);
+    }
+
+    .meta .label {
+      font-size: 12px;
+      color: var(--muted-2);
+    }
+
+    .meta .value {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hero-right {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .img {
+      border-radius: var(--radius);
+      border: 1px solid rgba(20, 20, 26, .10);
+      overflow: hidden;
+      position: relative;
+      min-height: 260px;
+      background:
+        radial-gradient(600px 400px at 30% 30%, rgba(20, 20, 26, .06), transparent 55%),
+        linear-gradient(135deg, rgba(231, 183, 119, .18), rgba(183, 155, 255, .12)),
+        rgba(255, 255, 255, .70);
+    }
+
+    .img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: .95;
+    }
+
+    .img .badge {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(20, 20, 26, .12);
+      color: rgba(20, 20, 26, .86);
+      font-size: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Sections */
+    section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.3px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 65ch;
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tile {
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .55);
+    }
+
+    .tile h3 {
+      margin: 8px 0 6px;
+      font-size: 16px;
+    }
+
+    .tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 26, .10);
+      background: rgba(255, 255, 255, .75);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gallery .big,
+    .gallery .small {
+      border-radius: var(--radius);
+      border: 1px solid rgba(20, 20, 26, .10);
+      overflow: hidden;
+      background: rgba(255, 255, 255, .78);
+      min-height: 260px;
+      position: relative;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: .95;
+    }
+
+    .gallery .stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Testimonials */
+    .quote {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    .who {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted-2);
+    }
+
+    /* Contact */
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .contact {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact .card {
+      padding: 18px;
+      box-shadow: none;
+      background: rgba(255, 255, 255, .78);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .92);
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-grid a {
+      color: var(--muted);
+    }
+
+    .footer-grid a:hover {
+      color: var(--text);
+    }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 2px solid rgba(231, 183, 119, .80);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top info bar (from the current site content) -->
+  <div class="notice">
+    <div class="container">
+      <div class="pill">
+        <span aria-hidden="true">🗓️</span>
+        <span><strong>Termine:</strong> Di–Fr 08:00–18:00</span>
+      </div>
+      <div class="pill">
+        <span aria-hidden="true">📞</span>
+        <a href="tel:+43723620775"><strong>Tel.:</strong> 07236/20775</a>
+      </div>
+    </div>
+
+  </div>
+
+  <header>
+    <div class="container">
+      <nav aria-label="Hauptnavigation">
+        <a class="brand" href="#top">
+          <span class="logo">
+            <img src="assets/image.png" alt="Krehaartiv Studio Logo" loading="eager" />
+          </span>
+          <span>
+            <div class="name">Krehaartiv Studio</div>
+            <div class="tag">Haare • Farbe • Styling</div>
+          </span>
+        </a>
+
+        <div class="links" role="navigation">
+          <a href="#services">Leistungen</a>
+          <a href="#about">Über uns</a>
+          <a href="#gallery">Galerie</a>
+          <a href="#reviews">Bewertungen</a>
+          <a href="#contact">Kontakt</a>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="https://www.instagram.com/krehaartiv_studio_claudia/" target="_blank"
+            rel="noopener">Instagram</a>
+          <a class="btn primary" href="#contact">Termin buchen</a>
+          <button class="btn burger" id="burger" type="button" aria-expanded="false" aria-controls="mobileDrawer">
+            ☰ Menü
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="card hero-left">
+            <div class="kicker">
+              <span aria-hidden="true">✨</span>
+              <span>Moderne Schnitte, gesundes Haar, wunderschöne Farben.</span>
+            </div>
+
+            <h1>Fühl dich großartig – vom ersten Moment nach dem Aufstehen.</h1>
+            <p class="lead">
+              Ein ruhiges, hochwertiges Salon-Erlebnis – ehrliche Beratung, Qualitätsprodukte
+              und Ergebnisse, die zu deinem Stil passen. Buche deinen nächsten Termin in wenigen Sekunden.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn primary" href="tel:+43723620775">
+                <span class="icon" aria-hidden="true">📞</span>
+                Anrufen 07236/20775
+              </a>
+              <a class="btn" href="#services">
+                <span class="icon" aria-hidden="true">✂️</span>
+                Leistungen ansehen
+              </a>
+            </div>
+
+            <div class="meta">
+              <div class="box">
+                <div class="label">Öffnungszeiten</div>
+                <div class="value">Di–Fr • 08:00–18:00</div>
+              </div>
+              <div class="box">
+                <div class="label">Terminvereinbarung</div>
+                <div class="value">Telefon / Kontaktformular</div>
+              </div>
+              <div class="box">
+                <div class="label">Social Media</div>
+                <div class="value">
+                  <a href="https://www.instagram.com/krehaartiv_studio_claudia/" target="_blank" rel="noopener">
+                    Instagram ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="img">
+              <!-- Replace with your real hero image -->
+              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80"
+                alt="Saloninterieur und Stylingbereich" loading="lazy" />
+              <div class="badge">Premium-Styling • Persönliche Beratung</div>
+            </div>
+
+            <div class="tile">
+              <span class="chip">Kurzinfo</span>
+              <h3>Brauchst du kurzfristig einen Termin?</h3>
+              <p>
+                Ruf uns einfach an – wir finden den besten Zeitpunkt für dich.
+                Für Farbtermine bitte etwas mehr Zeit einplanen.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Leistungen</h2>
+            <p>Übersichtlich gegliedert – Bezeichnungen und Preise können individuell angepasst werden.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="tile">
+            <span class="chip">Schnitt & Styling</span>
+            <h3>Haarschnitte</h3>
+            <p>Beratung, Waschen, Schneiden und Föhnen. Das Styling wird auf deinen Haartyp abgestimmt.</p>
+          </div>
+          <div class="tile">
+            <span class="chip">Farbe</span>
+            <h3>Balayage & Highlights</h3>
+            <p>Sanfte Übergänge und natürliche Dimension – inklusive Tönung und Pflegeberatung.</p>
+          </div>
+          <div class="tile">
+            <span class="chip">Pflege</span>
+            <h3>Behandlungen</h3>
+            <p>Reparatur, Glanz und Kopfhautpflege. Die passende Pflege für gesundes Haar.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="#contact">Preise anfragen</a>
+          <a class="btn primary" href="tel:+43723620775">Telefonisch buchen</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Über das Studio</h2>
+            <p>Kurz & klar – hier kannst du eure Geschichte, Spezialisierungen oder Partner-Marken ergänzen.</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding:18px; background: rgba(255,255,255,.04); box-shadow:none;">
+          <div class="grid3">
+            <div class="tile">
+              <span class="chip">Arbeitsweise</span>
+              <h3>Beratung steht an erster Stelle</h3>
+              <p>
+                Wir sprechen über Wünsche, Haargesundheit und Pflege –
+                damit du mit einem klaren Plan nach Hause gehst.
+              </p>
+            </div>
+            <div class="tile">
+              <span class="chip">Qualität</span>
+              <h3>Professionelle Produkte</h3>
+              <p>
+                Sorgfältig ausgewählte Produkte für beste Ergebnisse
+                und den langfristigen Erhalt deiner Haarstruktur.
+              </p>
+            </div>
+            <div class="tile">
+              <span class="chip">Erlebnis</span>
+              <h3>Angenehme Atmosphäre</h3>
+              <p>
+                Ruhig, sauber und einladend – damit sich jeder Termin
+                wie eine kleine Auszeit anfühlt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Galerie</h2>
+            <p>Ersetze diese Bilder durch eigene Arbeiten.</p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div class="big">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=80"
+              alt="Haarfärbung und Styling während der Behandlung" loading="lazy" />
+          </div>
+          <div class="stack">
+            <div class="small">
+              <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80"
+                alt="Werkzeuge und Produkte im Salon" loading="lazy" />
+            </div>
+            <div class="small">
+              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80"
+                alt="Fertiges Styling-Ergebnis" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Das sagen unsere Kund:innen</h2>
+            <p>Echte Bewertungen von Google oder Instagram – nach Freigabe.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="tile">
+            <span class="chip">★★★★★</span>
+            <h3>Wunderschöne Farbe</h3>
+            <p class="quote">
+              „Genau der Farbton, den ich mir gewünscht habe – natürlich und glänzend.
+              Sehr freundlich und professionell.“
+            </p>
+            <div class="who">— Kundenbewertung</div>
+          </div>
+
+          <div class="tile">
+            <span class="chip">★★★★★</span>
+            <h3>Top Beratung</h3>
+            <p class="quote">
+              „Alles wurde verständlich erklärt und mein Haar fühlt sich
+              deutlich gesünder an als zuvor.“
+            </p>
+            <div class="who">— Kundenbewertung</div>
+          </div>
+
+          <div class="tile">
+            <span class="chip">★★★★★</span>
+            <h3>Perfekter Schnitt</h3>
+            <p class="quote">
+              „Der Schnitt wächst richtig schön nach – endlich eine Form,
+              die im Alltag funktioniert.“
+            </p>
+            <div class="who">— Kundenbewertung</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CONTACT / BOOKING -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Termin & Kontakt</h2>
+            <p>
+              Schnell und unkompliziert per Telefon – oder schick uns eine Nachricht.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Telefonisch buchen</h3>
+            <p style="margin:0 0 14px; color: var(--muted);">
+              Di–Fr 08:00–18:00<br />
+              Telefon:
+              <a href="tel:+43723620775" style="color: var(--text); font-weight:700;">
+                07236/20775
+              </a>
+            </p>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="tel:+43723620775">Jetzt anrufen</a>
+              <a class="btn" href="https://www.instagram.com/krehaartiv_studio_claudia/" target="_blank"
+                rel="noopener">Instagram</a>
+            </div>
+
+            <hr style="border:0; border-top:1px solid rgba(255,255,255,.10); margin:16px 0;">
+
+            <div class="tile" style="margin:0;">
+              <span class="chip">Tipp</span>
+              <h3 style="margin-top:8px;">Für Farbtermine</h3>
+              <p>
+                Bitte gib deine Haarlänge und eventuelle Vorfärbungen an –
+                so können wir die benötigte Zeit besser planen.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Nachricht senden</h3>
+            <form id="contactForm">
+              <div class="form-row">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" autocomplete="name" required />
+                </div>
+                <div>
+                  <label for="phone">Telefon</label>
+                  <input id="phone" name="phone" autocomplete="tel" required />
+                </div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <label for="service">Leistung (optional)</label>
+                <input id="service" name="service" placeholder="Schnitt, Farbe, Highlights, ..." />
+              </div>
+
+              <div style="margin-top:10px;">
+                <label for="message">Nachricht</label>
+                <textarea id="message" name="message" required
+                  placeholder="Wunschtermin, Uhrzeit, Haarlänge, weitere Infos ..."></textarea>
+              </div>
+
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn primary" type="submit">Nachricht senden</button>
+              </div>
+
+              <p style="margin:10px 0 0; color: var(--muted-2); font-size: 12px;">
+                Öffnet dein E-Mail-Programm.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-weight:700; color: var(--text);">Krehaartiv Studio</div>
+          <div style="margin-top:6px;">
+            Di–Fr 08:00–18:00 • <a href="tel:+43723620775">07236/20775</a>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#services">Leistungen</a>
+          <a href="#about">Über uns</a>
+          <a href="#gallery">Galerie</a>
+          <a href="#contact">Kontakt</a>
+          <a href="https://www.instagram.com/krehaartiv_studio_claudia/" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
+
+      <div style="margin-top:18px; color: var(--muted-2);">
+        © <span id="year"></span> Krehaartiv Studio. Alle Rechte vorbehalten.
+      </div>
+    </div>
+
+  </footer>
+
+  <script>
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const drawer = document.getElementById('mobileDrawer');
+
+    if (burger && drawer) {
+      burger.addEventListener('click', () => {
+        const isOpen = burger.getAttribute('aria-expanded') === 'true';
+        burger.setAttribute('aria-expanded', String(!isOpen));
+        drawer.hidden = isOpen;
+      });
+
+      // Close drawer when clicking a link
+      drawer.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          burger.setAttribute('aria-expanded', 'false');
+          drawer.hidden = true;
+        });
+      });
+    }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form -> mailto (no backend)
+    const form = document.getElementById('contactForm');
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent("Appointment request – Krehaartiv Studio");
+      const body = encodeURIComponent(
+        `Name: ${name}\nHandy: ${phone}\nLeistung: ${service || "-"}\n\nNachricht:\n${message}\n`
+      );
+
+      // TODO: Replace with your real booking email address
+      const to = "hello@krehaartivstudio.at";
+
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+
+</html>
